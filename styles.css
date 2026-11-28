@@ -547,3 +547,13 @@ html[data-size="3"] .vid-row { grid-template-columns: 1fr; }
 html[data-size="3"] .vid-row img { width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .sq-list .vid-btn { width: auto; display: inline-flex; grid-template-columns: none; min-height: 40px; padding: 0 .8rem; border: 1.5px solid #c4302b; border-radius: 999px; background: var(--surface); color: #b3261e; }
 .sq-list .vid-btn.live { background: #c4302b; color: #fff; }
+
+/* 어두운 화면: 영상 버튼 · 다음 말씀 표시 글자 대비 */
+:root[data-theme="dark"] .vid-btn, :root[data-theme="dark"] .sq-list .vid-btn { color: #ff9c8c; border-color: #ff9c8c; }
+:root[data-theme="dark"] .vid-btn.live, :root[data-theme="dark"] .sq-list .vid-btn.live { color: #fff; background: #b3261e; border-color: #b3261e; }
+:root[data-theme="dark"] .sq-tag:not(.soon-tag):not(.live-tag) { color: #0f1a20; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .vid-btn, :root:not([data-theme="light"]) .sq-list .vid-btn { color: #ff9c8c; border-color: #ff9c8c; }
+  :root:not([data-theme="light"]) .vid-btn.live, :root:not([data-theme="light"]) .sq-list .vid-btn.live { color: #fff; background: #b3261e; border-color: #b3261e; }
+  :root:not([data-theme="light"]) .sq-tag:not(.soon-tag):not(.live-tag) { color: #0f1a20; }
+}

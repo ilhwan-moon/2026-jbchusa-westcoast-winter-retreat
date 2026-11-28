@@ -287,6 +287,10 @@
       .then(function (d) { if (!d || !d.videos) return; var sig = JSON.stringify(d.videos); if (sig === loadVideos.sig) return; loadVideos.sig = sig; VIDS = d.videos; renderSchedule(); renderWord(); })
       .catch(function () {});
   }
+  function vidDate(v) {   // 올라온 날짜·시각 (LA 시간)
+    if (!v.published) return '';
+    try { return new Intl.DateTimeFormat({ ko: 'ko-KR', en: 'en-US', es: 'es-MX', zh: 'zh-CN' }[state.lang], { timeZone: R.tz, month: 'short', day: 'numeric', weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(v.published)); } catch (e) { return ''; }
+  }
   function vidsFor(kind, n) { return VIDS.filter(function (v) { return v.kind === kind && (n == null || v.n === n); }).sort(function (a, b) { return (a.part || 0) - (b.part || 0); }); }
   // 영상 버튼들: 생방송이면 빨간 「● 생방송」, 여러 부분이면 「1부 · 2부」
   function vidBtns(list) {
@@ -418,7 +422,7 @@
     $('vidList').innerHTML = vl.map(function (v) {
       var name = v.kind === 'sermon' ? fmt(t('sermonN'), { n: v.n }) + ' · ' + x(R.sermons[v.n] ? R.sermons[v.n].title : '') + (v.part ? ' (' + fmt(t('partN'), { n: v.part }) + ')' : '') : v.kind === 'fellow' ? t('vidFellow') : v.kind === 'praise' ? t('vidPraise') : v.title;
       return '<li><button type="button" class="vid-row' + (v.live ? ' live' : '') + '" data-vid="' + esc(v.id) + '" data-vtitle="' + esc(v.title) + '"><img src="https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/mqdefault.jpg" alt="" loading="lazy"><span class="vr-txt">' +
-        (v.live ? '<span class="live-tag"><span class="dot"></span>' + esc(t('liveTag')) + '</span>' : '') + '<b>' + esc(name) + '</b><small>' + esc(v.title) + '</small></span></button></li>';
+        (v.live ? '<span class="live-tag"><span class="dot"></span>' + esc(t('liveTag')) + '</span>' : '') + '<b>' + esc(name) + '</b>' + (v.kind === 'other' ? '' : '<small>' + esc(vidDate(v)) + '</small>') + '</span></button></li>';   // 유튜브 원래 제목 대신 올라온 날짜 (다른 언어 화면에 한국어 제목이 섞이지 않게)
     }).join('');
     $('sermonNotes').innerHTML = R.sermonNotes.map(function (s) { return '<li>' + xb(s) + '</li>'; }).join('');
     $('placeList').innerHTML = R.places.map(function (p) { return '<li><span class="pn">' + p.n + '</span><div><b>' + xb(p.where) + '</b><span>' + xb(p.what) + '</span></div></li>'; }).join('');
