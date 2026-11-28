@@ -107,6 +107,11 @@
 
     <!-- ② 말씀 · 장소 -->
     <section class="view" id="v-word" data-view="word" hidden>
+      <section class="card" id="vidCard" hidden>
+        <h2 class="eyebrow"><span class="ico" data-ico="play"></span><span data-i18n="videosTitle"></span></h2>
+        <ul class="vid-list" id="vidList"></ul>
+        <p class="note" data-i18n="videosNote"></p>
+      </section>
       <section class="card">
         <h2 class="eyebrow"><span class="ico" data-ico="bible"></span><span data-i18n="mainSermons"></span></h2>
         <ol class="sermons" id="sermonList"></ol>
@@ -231,7 +236,7 @@
 
   <dialog id="videoDialog" class="video-dlg">
     <div class="vd-head">
-      <b data-i18n="videoTitle"></b>
+      <b id="videoHead" data-i18n="videoTitle"></b>
       <button type="button" class="btn" id="videoClose" data-i18n="close"></button>
     </div>
     <div class="vd-frame"><iframe id="videoFrame" title="Promo video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>

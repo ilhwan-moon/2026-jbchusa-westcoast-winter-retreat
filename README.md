@@ -41,3 +41,9 @@
 - 다시 만들기: 사이트를 `python3 -m http.server 8765`로 띄운 뒤
   `node video/capture.js` (앱 화면 캡처) → `python3 video/bgm.py 95.3` (배경음악: Amazing Grace, 직접 합성) → `node video/record.js ko` (언어별)
 - 장면과 자막은 `video/howto.html`에서 고칩니다.
+
+## 수련회 말씀 영상 (자동)
+- GitHub 자동 실행(`.github/workflows/videos.yml`)이 교회 유튜브 채널(@jbchlacentral)을 확인해, 제목에 「Winter Retreat / 동계수련회」가 들어간 영상만 `videos.json`에 넣습니다.
+  수련회 기간(11/27~30)에는 10분마다, 12월에는 하루 네 번 확인합니다. GitHub의 Actions 화면에서 「Run workflow」로 바로 실행할 수도 있습니다.
+- 제목의 「Sermon 2」로 말씀 번호를, 끝의 숫자(예: 「… 1」)로 1부·2부를 구분합니다. 「언어권별」은 언어권별 교제, 「찬양의 밤 / Praise Night」은 찬양의 밤으로 붙습니다.
+- 앱에서는 첫 화면 「전체 말씀」, 일정표의 말씀 칸, 「말씀·장소」의 「수련회 영상」 목록에 「▶ 말씀 영상」 버튼이 생깁니다. 생방송 중이면 「● 생방송 보기」가 맨 위에 나옵니다.

@@ -1,0 +1,36 @@
+name: 수련회 유튜브 영상 목록 갱신
+
+on:
+  schedule:
+    # 수련회 기간(11/27~30, UTC 기준): 10분마다 (붐비는 정각을 피해 3·13·23…분)
+    - cron: "3,13,23,33,43,53 * 27-30 11 *"
+    # 12월: 하루 네 번 (나중에 올라오는 영상)
+    - cron: "41 2,8,14,20 * 12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: retreat-videos
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Fetch retreat videos
+        run: python3 scripts/fetch_videos.py videos.json
+      - name: Commit and publish
+        run: |
+          if git diff --quiet -- videos.json; then echo "no change"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos.json
+          git commit -m "수련회 영상 목록 갱신"
+          git push origin HEAD:main
+          git push -f origin HEAD:gh-pages
