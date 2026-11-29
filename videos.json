@@ -2,10 +2,26 @@
  "channel": "https://www.youtube.com/@jbchlacentral",
  "videos": [
   {
+   "id": "7Fk1LbL09Ro",
+   "title": "미주서부 동계수련회 언어권별 전체교체 - 중국어/한국어",
+   "published": "2026-11-29T12:46:08+00:00",
+   "live": false,
+   "kind": "fellow"
+  },
+  {
+   "id": "VuplQc-HDuA",
+   "title": "2026 US West Coast Winter Retreat Sermon 2 - P. Bae Taek Woo 1",
+   "published": "2026-11-29T07:30:53+00:00",
+   "live": false,
+   "kind": "sermon",
+   "n": 2,
+   "part": 1
+  },
+  {
    "id": "PtGRSDz43G0",
    "title": "2026 West Coast Winter Retreat Praise Night 2026  |  미주 서부 동계수련회 찬양의 밤",
    "published": "2026-11-29T01:57:07+00:00",
-   "live": true,
+   "live": false,
    "kind": "praise"
   },
   {
@@ -18,13 +34,6 @@
    "part": 0
   },
   {
-   "id": "7Fk1LbL09Ro",
-   "title": "미주서부 동계수련회 언어권별 전체교체 - 중국어/한국어",
-   "published": "2026-11-28T22:24:26+00:00",
-   "live": false,
-   "kind": "fellow"
-  },
-  {
    "id": "lfF3OV6gRQo",
    "title": "2026 US West Coast Winter Retreat Sermon 1 - P. Lee Jeong Kuk",
    "published": "2026-11-28T18:24:52+00:00",
@@ -32,15 +41,6 @@
    "kind": "sermon",
    "n": 1,
    "part": 0
-  },
-  {
-   "id": "VuplQc-HDuA",
-   "title": "2026 US West Coast Winter Retreat Sermon 2 - P. Bae Taek Woo 1",
-   "published": "2026-11-28T17:29:56+00:00",
-   "live": false,
-   "kind": "sermon",
-   "n": 2,
-   "part": 1
   }
  ]
 }
