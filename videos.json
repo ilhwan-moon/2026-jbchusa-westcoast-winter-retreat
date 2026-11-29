@@ -2,10 +2,26 @@
  "channel": "https://www.youtube.com/@jbchlacentral",
  "videos": [
   {
+   "id": "PtGRSDz43G0",
+   "title": "2026 West Coast Winter Retreat Praise Night 2026  |  미주 서부 동계수련회 찬양의 밤",
+   "published": "2026-11-29T01:57:07+00:00",
+   "live": false,
+   "kind": "praise"
+  },
+  {
+   "id": "mFENwG6GaXI",
+   "title": "2026 US West Coast Winter Retreat Sermon 3 - P. Lee Jeong Kuk",
+   "published": "2026-11-29T01:55:05+00:00",
+   "live": true,
+   "kind": "sermon",
+   "n": 3,
+   "part": 0
+  },
+  {
    "id": "7Fk1LbL09Ro",
    "title": "미주서부 동계수련회 언어권별 전체교체 - 중국어/한국어",
    "published": "2026-11-28T22:24:26+00:00",
-   "live": true,
+   "live": false,
    "kind": "fellow"
   },
   {
