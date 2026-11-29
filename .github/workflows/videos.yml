@@ -1,11 +1,11 @@
 name: 수련회 유튜브 영상 목록 갱신
 
+# GitHub은 바쁠 때 예약 실행을 자주 건너뜁니다. 그래서 한 번 실행되면
+# 그 안에서 5분마다 계속 확인하며 최대 5시간 40분 동안 켜져 있습니다 (수련회 기간에만).
 on:
   schedule:
-    # 수련회 기간(11/27~30, UTC 기준): 10분마다 (붐비는 정각을 피해 3·13·23…분)
-    - cron: "3,13,23,33,43,53 * 27-30 11 *"
-    # 12월: 하루 네 번 (나중에 올라오는 영상)
-    - cron: "41 2,8,14,20 * 12 *"
+    - cron: "7 * 27-30 11 *"            # 수련회 기간: 1시간마다 시작 시도 (이미 돌고 있으면 다음 차례로 대기)
+    - cron: "41 2,14 * 12 *"            # 12월: 하루 두 번 (한 번만 확인)
   workflow_dispatch:
 
 permissions:
@@ -18,19 +18,27 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
-      - name: Fetch retreat videos
-        run: python3 scripts/fetch_videos.py videos.json
-      - name: Commit and publish
+      - name: Watch YouTube for retreat videos
         run: |
-          if git diff --quiet -- videos.json; then echo "no change"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add videos.json
-          git commit -m "수련회 영상 목록 갱신"
-          git push origin HEAD:main
-          git push -f origin HEAD:gh-pages
+          END=$(( $(date +%s) + 340*60 ))
+          STOP=$(date -d "2026-11-30T08:00:00Z" +%s)     # 수련회가 끝난 다음 날(LA 0시)까지만 반복
+          while true; do
+            git pull -q --rebase origin main || true
+            python3 scripts/fetch_videos.py videos.json || true
+            if ! git diff --quiet -- videos.json; then
+              git add videos.json
+              git commit -q -m "수련회 영상 목록 갱신"
+              git push -q origin HEAD:main && git push -q -f origin HEAD:gh-pages && echo "$(date -u +%H:%M) pushed"
+            fi
+            NOW=$(date +%s)
+            if [ $NOW -ge $STOP ] || [ $(( NOW + 300 )) -ge $END ]; then break; fi
+            sleep 300
+          done
