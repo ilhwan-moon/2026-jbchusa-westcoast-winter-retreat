@@ -1,16 +1,13 @@
 name: 수련회 유튜브 영상 목록 갱신
 
-# GitHub은 바쁠 때 예약 실행을 자주 건너뜁니다. 그래서 한 번 실행되면
-# 그 안에서 5분마다 계속 확인하며 최대 5시간 40분 동안 켜져 있습니다 (수련회 기간에만).
-# 수련회가 끝나면(2026-11-30 LA 0시 이후) 마지막으로 한 번 확인한 뒤 이 자동 실행을 스스로 끕니다.
+# 말씀 시간에 맞춰 켭니다: 말씀 시작 전에 「Run workflow」로 시작하면
+# 5분마다 유튜브를 확인하다가, 그 말씀이 끝나고 2시간 뒤에 스스로 멈춥니다.
+# (GitHub 예약 실행은 자주 건너뛰어서 예약은 쓰지 않습니다)
 on:
-  schedule:
-    - cron: "7 * 27-30 11 *"            # 수련회 기간: 1시간마다 시작 시도 (이미 돌고 있으면 다음 차례로 대기)
   workflow_dispatch:
 
 permissions:
   contents: write
-  actions: write        # 수련회가 끝나면 이 자동 실행을 끄기 위해
 
 concurrency:
   group: retreat-videos
@@ -20,17 +17,26 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 350
+    env:
+      # 말씀이 끝나는 시각 (UTC). LA 시간 + 8시간
+      SERMON_ENDS: "2026-11-28T04:40:00Z 2026-11-28T19:40:00Z 2026-11-29T04:30:00Z 2026-11-29T19:40:00Z"
+      AFTER_MIN: "120"
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 0
-      - name: Watch YouTube for retreat videos
+      - name: Watch YouTube until the sermon ends (+2 hours)
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          END=$(( $(date +%s) + 340*60 ))
-          STOP=$(date -d "2026-11-30T08:00:00Z" +%s)     # 수련회가 끝난 다음 날(LA 0시)까지만 반복
+          NOW=$(date +%s); STOP=$NOW
+          for e in $SERMON_ENDS; do
+            T=$(( $(date -d "$e" +%s) + AFTER_MIN*60 ))
+            if [ $T -gt $NOW ]; then STOP=$T; break; fi
+          done
+          MAX=$(( NOW + 340*60 )); [ $STOP -gt $MAX ] && STOP=$MAX
+          echo "확인 종료 시각: $(date -u -d @$STOP)"
           while true; do
             git pull -q --rebase origin main || true
             python3 scripts/fetch_videos.py videos.json || true
@@ -39,16 +45,6 @@ jobs:
               git commit -q -m "수련회 영상 목록 갱신"
               git push -q origin HEAD:main && git push -q -f origin HEAD:gh-pages && echo "$(date -u +%H:%M) pushed"
             fi
-            NOW=$(date +%s)
-            if [ $NOW -ge $STOP ] || [ $(( NOW + 300 )) -ge $END ]; then break; fi
+            [ $(( $(date +%s) + 300 )) -ge $STOP ] && break
             sleep 300
           done
-      - name: Turn off after the retreat
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ $(date +%s) -ge $(date -d "2026-11-30T08:00:00Z" +%s) ]; then
-            echo "수련회가 끝나서 자동 실행을 끕니다"
-            gh workflow disable videos.yml --repo "$GITHUB_REPOSITORY"
-          fi
