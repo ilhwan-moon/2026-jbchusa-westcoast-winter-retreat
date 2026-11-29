@@ -284,13 +284,24 @@
   var VIDS = [];
   function loadVideos() {
     return fetch('videos.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (!d || !d.videos) return; var sig = JSON.stringify(d.videos); if (sig === loadVideos.sig) return; loadVideos.sig = sig; VIDS = d.videos; renderSchedule(); renderWord(); })
+      .then(function (d) { if (!d || !d.videos) return; VIDS = d.videos.map(function (v) { return Object.assign({}, v); }); loadVideos.raw = d.videos; fixLive(VIDS); var sig = JSON.stringify(VIDS); if (sig === loadVideos.sig) return; loadVideos.sig = sig; renderSchedule(); renderWord(); })
       .catch(function () {});
   }
   function vidDate(v) {   // 올라온 날짜·시각 (LA 시간)
     if (!v.published) return '';
     try { return new Intl.DateTimeFormat({ ko: 'ko-KR', en: 'en-US', es: 'es-MX', zh: 'zh-CN' }[state.lang], { timeZone: R.tz, month: 'short', day: 'numeric', weekday: 'short', hour: 'numeric', minute: '2-digit' }).format(new Date(v.published)); } catch (e) { return ''; }
   }
+  // 생방송 표시는 예정된 시간(시작 30분 전 ~ 끝나고 30분 뒤)에만 믿습니다. 확인이 꺼져 있어도 끝나면 자동으로 「말씀 영상」으로 바뀜
+  function liveNow(v) {
+    if (!v.live) return false;
+    var n = nowLA(), ok = null;
+    R.days.forEach(function (d) { d.items.forEach(function (it) {
+      var match = v.kind === 'sermon' ? (it.k === 'sermon' && it.n === v.n) : v.kind === 'fellow' ? !!it.lang : v.kind === 'praise' ? it.k === 'praise' : false;
+      if (match) ok = d.date === n.date && n.min >= toMin(it.s) - 30 && n.min <= toMin(it.e || '23:59') + 30;
+    }); });
+    return ok === null ? true : ok;
+  }
+  function fixLive(list) { list.forEach(function (v) { v.live = liveNow(v); }); return list; }
   function vidsFor(kind, n) { return VIDS.filter(function (v) { return v.kind === kind && (n == null || v.n === n); }).sort(function (a, b) { return (a.part || 0) - (b.part || 0); }); }
   // 영상 버튼들: 생방송이면 빨간 「● 생방송」, 여러 부분이면 「1부 · 2부」
   function vidBtns(list) {
@@ -664,7 +675,8 @@
   document.addEventListener('visibilitychange', onResume);
   window.addEventListener('pageshow', function (e) { if (e.persisted) onResume(); });
   window.addEventListener('focus', function () { if (Date.now() - lastResume > 60000) onResume(); });
-  setInterval(function () { if (!document.hidden) renderNotices(); }, 30000);   // 공지 기간 시작/끝
+  setInterval(function () { if (!document.hidden) renderNotices(); }, 30000);
+  setInterval(function () { if (document.hidden || !loadVideos.raw) return; var v2 = loadVideos.raw.map(function (v) { return Object.assign({}, v); }); fixLive(v2); var sig = JSON.stringify(v2); if (sig !== loadVideos.sig) { VIDS = v2; loadVideos.sig = sig; renderSchedule(); renderWord(); } }, 60000);   // 말씀이 끝나면 생방송 표시 내리기   // 공지 기간 시작/끝
   setInterval(function () { if (!document.hidden) checkForNewVersion(); }, 3 * 60000);   // 앱을 켜 둔 채여도 새 공지가 3분 안에 보이게
   setInterval(function () { if (document.hidden || state.view !== 'schedule') return; var st = status(); if (sigOf(st) !== state.sig) renderSchedule(); }, 30000);   // 1분마다 「지금」 갱신
   setTimeout(function () { readSigs().then(function (s) { fileSigs = s; }); }, 1500);
