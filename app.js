@@ -550,7 +550,8 @@
   // 수련회가 끝났는지 (LA 날짜 기준, ?now= 로 미리 보기 가능)
   var AFTER = false;
   function setPhase() {
-    AFTER = nowLA().date > R.end;
+    var n = nowLA(), last = R.days[R.days.length - 1].items, lastStart = toMin(last[last.length - 1].s);
+    AFTER = n.date > R.end || (n.date === R.end && n.min >= lastStart);   // 마지막 날 귀가 시간(오후 2시)부터
     VIEWS = AFTER ? VIEWS_AFTER : VIEWS_DURING;
     document.documentElement.classList.toggle('after', AFTER);
     if (AFTER && !state.modePicked) state.mode = 'table';   // 일정표는 한눈에 보는 표로
