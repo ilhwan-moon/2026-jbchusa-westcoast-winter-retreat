@@ -6,11 +6,11 @@
 
   var T = {
     ko: {
-      watchVideo: '영상 보기', watchSermon: '말씀 영상', partN: '{n}부', liveNow: '생방송 보기', liveTag: '생방송', videosTitle: '수련회 영상', videosNote: '말씀 영상은 유튜브에 올라오는 대로 자동으로 추가됩니다.', vidFellow: '언어권별 교제', vidPraise: '찬양의 밤', howtoBtn: '사용법 영상 보기', howtoTitle: '홈 화면에 추가하는 방법', counselBtnShort: '상담 신청하기', counselSub: '전도·생활 상담', videoBtn: '홍보 영상 보기', videoSub: '바로 재생', videoTitle: '2026 동계수련회 홍보 영상', videoOpen: '유튜브 앱에서 보기',
+      replayTitle: '말씀 다시보기', rpSermons: '전체 말씀', rpOther: '찬양의 밤 · 교제', rpSoon: '영상 준비 중', rpChannel: '교회 유튜브 채널에서 더 보기', rpThanks: '은혜로운 수련회였습니다. 말씀을 언제든 다시 들어 보세요.', watchVideo: '영상 보기', watchSermon: '말씀 영상', partN: '{n}부', liveNow: '생방송 보기', liveTag: '생방송', videosTitle: '수련회 영상', videosNote: '말씀 영상은 유튜브에 올라오는 대로 자동으로 추가됩니다.', vidFellow: '언어권별 교제', vidPraise: '찬양의 밤', howtoBtn: '사용법 영상 보기', howtoTitle: '홈 화면에 추가하는 방법', counselBtnShort: '상담 신청하기', counselSub: '전도·생활 상담', videoBtn: '홍보 영상 보기', videoSub: '바로 재생', videoTitle: '2026 동계수련회 홍보 영상', videoOpen: '유튜브 앱에서 보기',
       noticeClose: '닫기', noticeLabel: '공지', soonIn: '{n}분 후 시작', sermonsAt: '전체 말씀 · 대강당', nextSermon: '다음 말씀', viewDay: '날짜별 보기', viewTable: '전체 일정표', tableNote: '시간은 오후·오전 표시 없이 줄였습니다. 칸을 누르면 그날 자세한 일정으로 갑니다.',
       sub: '미주서부 · 11/27~29', ok: '알겠어요', sizeHint: '글씨가 작으면 오른쪽 위 국기 버튼을 눌러 글씨 크기를 바꾸세요', settings: '설정', language: '언어', screenMode: '화면', done: '완료', setBtn: '설정', themeOpt: { light: '밝게', dark: '어둡게', auto: '자동' },
       textSize: '글씨 크기', textSizeN: ['보통 글씨', '큰 글씨', '아주 큰 글씨'], themeN: { auto: '화면: 자동', light: '화면: 밝게', dark: '화면: 어둡게' },
-      nav: { schedule: '일정', word: '말씀·장소', info: '생활 안내', contact: '연락처' },
+      nav: { replay: '다시보기', table: '일정표', schedule: '일정', word: '말씀·장소', info: '생활 안내', contact: '연락처' },
       now: '지금', next: '다음 순서', nowDone: '오늘 일정이 모두 끝났습니다. 편히 쉬세요.', today: '오늘',
       countBefore: '수련회까지 {n}일 남았습니다', countTomorrow: '내일 수련회가 시작됩니다!', countToday: '오늘 수련회가 시작됩니다!', during: '수련회 {n}일째입니다', after: '은혜로운 수련회였습니다. 감사합니다!',
       sermonN: '전체 말씀 {n}', speaker: '강사', praise: '특별찬양', song: '특송', place: '장소',
@@ -27,11 +27,11 @@
       inappTitle: '먼저 사파리/크롬으로 열어 주세요', inappSteps: ['오른쪽 위(또는 아래) <b>메뉴</b>를 누르세요', '<b>「다른 브라우저로 열기」</b> 또는 <b>「Safari로 열기」</b>를 누르세요', '열린 화면에서 이 버튼을 다시 누르세요'],
     },
     en: {
-      watchVideo: 'Watch video', watchSermon: 'Watch', partN: 'Part {n}', liveNow: 'Watch live', liveTag: 'LIVE', videosTitle: 'Retreat videos', videosNote: 'Videos are added automatically as they are posted on YouTube.', vidFellow: 'Fellowship by language', vidPraise: 'Praise Night', howtoBtn: 'Watch the how-to video', howtoTitle: 'How to add to your Home Screen', counselBtnShort: 'Counseling sign-up', counselSub: 'Same as QR code', videoBtn: 'Watch the promo video', videoSub: 'Plays here', videoTitle: '2026 Winter Retreat promo video', videoOpen: 'Open in YouTube',
+      replayTitle: 'Watch Again', rpSermons: 'Christian Life Seminars', rpOther: 'Praise Night · Fellowship', rpSoon: 'Video coming soon', rpChannel: 'More on the church YouTube channel', rpThanks: 'Thank you for a blessed retreat. Watch the messages again anytime.', watchVideo: 'Watch video', watchSermon: 'Watch', partN: 'Part {n}', liveNow: 'Watch live', liveTag: 'LIVE', videosTitle: 'Retreat videos', videosNote: 'Videos are added automatically as they are posted on YouTube.', vidFellow: 'Fellowship by language', vidPraise: 'Praise Night', howtoBtn: 'Watch the how-to video', howtoTitle: 'How to add to your Home Screen', counselBtnShort: 'Counseling sign-up', counselSub: 'Same as QR code', videoBtn: 'Watch the promo video', videoSub: 'Plays here', videoTitle: '2026 Winter Retreat promo video', videoOpen: 'Open in YouTube',
       noticeClose: 'Close', noticeLabel: 'Notice', soonIn: 'Starts in {n} min', sermonsAt: 'Christian Life Seminars · Main Hall', nextSermon: 'Next', viewDay: 'By day', viewTable: 'Full table', tableNote: 'Times are shortened (no AM/PM). Tap a cell to see that day in detail.',
       sub: 'West Coast · Nov 27–29', ok: 'Got it', sizeHint: 'Text too small? Tap the flag button at the top right to change the size.', settings: 'Settings', language: 'Language', screenMode: 'Display', done: 'Done', setBtn: 'Settings', themeOpt: { light: 'Light', dark: 'Dark', auto: 'Auto' },
       textSize: 'Text size', textSizeN: ['Normal text', 'Large text', 'Extra large'], themeN: { auto: 'Theme: Auto', light: 'Theme: Light', dark: 'Theme: Dark' },
-      nav: { schedule: 'Schedule', word: 'Sermons', info: 'Guide', contact: 'Contacts' },
+      nav: { replay: 'Watch', table: 'Schedule', schedule: 'Schedule', word: 'Sermons', info: 'Guide', contact: 'Contacts' },
       now: 'Now', next: 'Next', nowDone: "Today's program is over. Have a good rest.", today: 'Today',
       countBefore: '{n} days until the retreat', countTomorrow: 'The retreat starts tomorrow!', countToday: 'The retreat starts today!', during: 'Retreat day {n}', after: 'Thank you for a blessed retreat!',
       sermonN: 'Christian Life Seminar {n}', speaker: 'Speaker', praise: 'Special praise', song: 'Song', place: 'Place',
@@ -48,11 +48,11 @@
       inappTitle: 'Please open in Safari/Chrome first', inappSteps: ['Tap the <b>menu</b> at the top (or bottom) right', 'Tap <b>“Open in browser”</b> or <b>“Open in Safari”</b>', 'Then tap this button again'],
     },
     es: {
-      watchVideo: 'Ver video', watchSermon: 'Ver video', partN: 'Parte {n}', liveNow: 'Ver en vivo', liveTag: 'EN VIVO', videosTitle: 'Videos del retiro', videosNote: 'Los videos se agregan automáticamente cuando se publican en YouTube.', vidFellow: 'Reunión por idioma', vidPraise: 'Noche de Alabanza', howtoBtn: 'Ver video de instrucciones', howtoTitle: 'Cómo agregar a la pantalla de inicio', counselBtnShort: 'Consejería', counselSub: 'Inscribirse (QR)', videoBtn: 'Ver video promocional', videoSub: 'Ver aquí', videoTitle: 'Video promocional del retiro 2026', videoOpen: 'Abrir en YouTube',
+      replayTitle: 'Ver de nuevo', rpSermons: 'Sermones', rpOther: 'Noche de Alabanza · Reunión', rpSoon: 'Video próximamente', rpChannel: 'Más en el canal de YouTube de la iglesia', rpThanks: 'Gracias por un retiro bendecido. Vea los mensajes de nuevo cuando quiera.', watchVideo: 'Ver video', watchSermon: 'Ver video', partN: 'Parte {n}', liveNow: 'Ver en vivo', liveTag: 'EN VIVO', videosTitle: 'Videos del retiro', videosNote: 'Los videos se agregan automáticamente cuando se publican en YouTube.', vidFellow: 'Reunión por idioma', vidPraise: 'Noche de Alabanza', howtoBtn: 'Ver video de instrucciones', howtoTitle: 'Cómo agregar a la pantalla de inicio', counselBtnShort: 'Consejería', counselSub: 'Inscribirse (QR)', videoBtn: 'Ver video promocional', videoSub: 'Ver aquí', videoTitle: 'Video promocional del retiro 2026', videoOpen: 'Abrir en YouTube',
       noticeClose: 'Cerrar', noticeLabel: 'Aviso', soonIn: 'Empieza en {n} min', sermonsAt: 'Sermones · Salón Principal', nextSermon: 'Próximo', viewDay: 'Por día', viewTable: 'Tabla completa', tableNote: 'Horas abreviadas (sin a. m./p. m.). Toque una celda para ver el día en detalle.',
       sub: 'Costa Oeste · 27–29 nov', ok: 'Entendido', sizeHint: '¿Letra pequeña? Toque la bandera arriba a la derecha para cambiar el tamaño.', settings: 'Ajustes', language: 'Idioma', screenMode: 'Pantalla', done: 'Listo', setBtn: 'Ajustes', themeOpt: { light: 'Claro', dark: 'Oscuro', auto: 'Auto' },
       textSize: 'Tamaño de letra', textSizeN: ['Letra normal', 'Letra grande', 'Letra muy grande'], themeN: { auto: 'Tema: automático', light: 'Tema: claro', dark: 'Tema: oscuro' },
-      nav: { schedule: 'Horario', word: 'Sermones', info: 'Guía', contact: 'Contactos' },
+      nav: { replay: 'Ver', table: 'Horario', schedule: 'Horario', word: 'Sermones', info: 'Guía', contact: 'Contactos' },
       now: 'Ahora', next: 'Siguiente', nowDone: 'El programa de hoy terminó. Que descanse.', today: 'Hoy',
       countBefore: 'Faltan {n} días para el retiro', countTomorrow: '¡El retiro empieza mañana!', countToday: '¡El retiro empieza hoy!', during: 'Día {n} del retiro', after: '¡Gracias por un retiro de bendición!',
       sermonN: 'Sermón {n}', speaker: 'Predicador', praise: 'Alabanza especial', song: 'Canto', place: 'Lugar',
@@ -69,11 +69,11 @@
       inappTitle: 'Primero ábralo en Safari/Chrome', inappSteps: ['Toque el <b>menú</b> arriba (o abajo) a la derecha', 'Toque <b>«Abrir en el navegador»</b> o <b>«Abrir en Safari»</b>', 'Luego toque este botón otra vez'],
     },
     zh: {
-      watchVideo: '观看视频', watchSermon: '观看视频', partN: '第{n}部分', liveNow: '观看直播', liveTag: '直播', videosTitle: '培灵会视频', videosNote: '视频上传到 YouTube 后会自动添加。', vidFellow: '按语别分组交通', vidPraise: '赞美晚会', howtoBtn: '观看使用方法视频', howtoTitle: '如何添加到主屏幕', counselBtnShort: '报名商谈', counselSub: '同二维码', videoBtn: '观看宣传视频', videoSub: '点击播放', videoTitle: '2026 冬季培灵会宣传视频', videoOpen: '在 YouTube 中打开',
+      replayTitle: '话语回看', rpSermons: '全体话语', rpOther: '赞美晚会 · 交通', rpSoon: '视频即将上传', rpChannel: '在教会 YouTube 频道观看更多', rpThanks: '感谢大家，培灵会蒙恩结束。随时可以再次观看话语。', watchVideo: '观看视频', watchSermon: '观看视频', partN: '第{n}部分', liveNow: '观看直播', liveTag: '直播', videosTitle: '培灵会视频', videosNote: '视频上传到 YouTube 后会自动添加。', vidFellow: '按语别分组交通', vidPraise: '赞美晚会', howtoBtn: '观看使用方法视频', howtoTitle: '如何添加到主屏幕', counselBtnShort: '报名商谈', counselSub: '同二维码', videoBtn: '观看宣传视频', videoSub: '点击播放', videoTitle: '2026 冬季培灵会宣传视频', videoOpen: '在 YouTube 中打开',
       noticeClose: '关闭', noticeLabel: '公告', soonIn: '{n}分钟后开始', sermonsAt: '全体话语 · 大礼堂', nextSermon: '下一场', viewDay: '按日期', viewTable: '总日程表', tableNote: '时间已简写（不标上午/下午）。点一下即可查看当天详细日程。',
       sub: '西海岸 · 11/27–29', ok: '知道了', sizeHint: '字太小？请点右上角的国旗按钮更改字体大小。', settings: '设置', language: '语言', screenMode: '画面', done: '完成', setBtn: '设置', themeOpt: { light: '明亮', dark: '深色', auto: '自动' },
       textSize: '字体大小', textSizeN: ['标准字体', '大字体', '特大字体'], themeN: { auto: '画面：自动', light: '画面：明亮', dark: '画面：深色' },
-      nav: { schedule: '日程', word: '话语·地点', info: '生活须知', contact: '联系' },
+      nav: { replay: '回看', table: '日程表', schedule: '日程', word: '话语·地点', info: '生活须知', contact: '联系' },
       now: '现在', next: '下一项', nowDone: '今天的日程已全部结束，请好好休息。', today: '今天',
       countBefore: '距离培灵会还有 {n} 天', countTomorrow: '培灵会明天开始！', countToday: '培灵会今天开始！', during: '培灵会第 {n} 天', after: '感谢大家，培灵会蒙恩结束！',
       sermonN: '话语 {n}', speaker: '讲员', praise: '特别赞美', song: '诗歌', place: '地点',
@@ -128,7 +128,10 @@
     rest: '<svg viewBox="0 0 24 24"><path d="M4 11h13a3 3 0 0 1 0 6h-1M4 11v4a6 6 0 0 0 6 6h0a6 6 0 0 0 6-6v-4"/><path d="M8 3v3M12 3v3"/></svg>',
   };
   var KIND_ICON = { meal: 'meal', sermon: 'bible', fellow: 'people', praise: 'music', rest: 'rest', sleep: 'moonS', wash: 'drop', reg: 'clip', supper: 'cup', leave: 'car' };
-  var VIEWS = [['schedule', 'calendar'], ['word', 'bible'], ['info', 'info'], ['contact', 'phone']];
+  var VIEWS_DURING = [['schedule', 'calendar'], ['word', 'bible'], ['info', 'info'], ['contact', 'phone']];
+  // 수련회가 끝나면: 첫 화면은 「말씀 다시보기」, 숙소·준비물 같은 생활 안내는 내림
+  var VIEWS_AFTER = [['replay', 'play'], ['schedule', 'calendar'], ['word', 'bible'], ['contact', 'phone']];
+  var VIEWS = VIEWS_DURING;
 
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   var $ = function (id) { return document.getElementById(id); };
@@ -247,7 +250,7 @@
     });
     $('sizeHintText').textContent = T[L].sizeHint;
     $('bottomnav').innerHTML = VIEWS.map(function (v) {
-      return '<a href="#' + v[0] + '" data-view="' + v[0] + '"' + (state.view === v[0] ? ' aria-current="page"' : '') + '>' + ico(v[1]) + '<span>' + esc(T[L].nav[v[0]]) + '</span></a>';
+      return '<a href="#' + v[0] + '" data-view="' + v[0] + '"' + (state.view === v[0] ? ' aria-current="page"' : '') + '>' + ico(v[1]) + '<span>' + esc(T[L].nav[AFTER && v[0] === 'schedule' ? 'table' : v[0]]) + '</span></a>';
     }).join('');
   }
 
@@ -284,7 +287,7 @@
   var VIDS = [];
   function loadVideos() {
     return fetch('videos.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) { if (!d || !d.videos) return; VIDS = d.videos.map(function (v) { return Object.assign({}, v); }); loadVideos.raw = d.videos; fixLive(VIDS); var sig = JSON.stringify(VIDS); if (sig === loadVideos.sig) return; loadVideos.sig = sig; renderSchedule(); renderWord(); })
+      .then(function (d) { if (!d || !d.videos) return; VIDS = d.videos.map(function (v) { return Object.assign({}, v); }); loadVideos.raw = d.videos; fixLive(VIDS); var sig = JSON.stringify(VIDS); if (sig === loadVideos.sig) return; loadVideos.sig = sig; renderSchedule(); renderWord(); renderReplay(); })
       .catch(function () {});
   }
   function vidDate(v) {   // 올라온 날짜·시각 (LA 시간)
@@ -508,12 +511,56 @@
     var c = closedNotices(); c.push(b.getAttribute('data-close')); store('rt_closed', JSON.stringify(c.slice(-50))); renderNotices();
   });
 
-  function render() { renderStatic(); renderNotices(); renderSchedule(); renderWord(); renderInfo(); renderContact(); showView(false); syncUrl(); }
+  /* ── 말씀 다시보기 ── */
+  function whenOf(kind, n) {   // 그 말씀·행사가 있던 날과 시간
+    var w = '';
+    R.days.forEach(function (d) { d.items.forEach(function (it) {
+      var m = kind === 'sermon' ? (it.k === 'sermon' && it.n === n) : kind === 'fellow' ? !!it.lang : kind === 'praise' ? it.k === 'praise' : false;
+      if (m) w = x(d.tab) + ' · ' + fmtTime(it.s, it.e);
+    }); });
+    return w;
+  }
+  function rpCard(kind, n, title, who, list) {
+    var v = list[0];
+    var thumb = v ? '<button type="button" class="rp-thumb" data-vid="' + esc(v.id) + '" data-vtitle="' + esc(v.title) + '" aria-label="' + esc(title) + '"><img src="https://i.ytimg.com/vi/' + encodeURIComponent(v.id) + '/hqdefault.jpg" alt="" loading="lazy"><span class="rp-play">' + ICONS.play + '</span></button>'
+      : '<div class="rp-thumb rp-none">' + (n ? '<span class="rp-n">' + n + '</span>' : '') + '<span>' + esc(t('rpSoon')) + '</span></div>';
+    var acts = v ? vidBtns(list) + '<button type="button" class="share-btn" data-share="' + esc(v.id) + '" data-stitle="' + esc(title) + '">' + ico('share') + '<span>' + esc(t('share')) + '</span></button>' : '';
+    return '<article class="rp-card">' + thumb + '<div class="rp-body"><small class="rp-when">' + (n ? esc(fmt(t('sermonN'), { n: n })) + ' · ' : '') + nb(esc(whenOf(kind, n))) + '</small>' +
+      '<b class="rp-title">' + esc(title) + '</b>' + (who ? '<span class="rp-who">' + esc(who) + '</span>' : '') + '<div class="rp-acts">' + acts + '</div></div></article>';
+  }
+  function renderReplay() {
+    $('rpTitle').textContent = x(R.title);
+    $('rpSub').innerHTML = xb(R.dateText) + '<br>' + esc(t('rpThanks'));
+    $('rpSermons').innerHTML = [1, 2, 3, 4].map(function (n) { var s = R.sermons[n]; return rpCard('sermon', n, x(s.title), x(s.speaker), vidsFor('sermon', n)); }).join('');
+    var other = [['praise', t('vidPraise')], ['fellow', t('vidFellow')]].map(function (k) { var l = vidsFor(k[0]); return l.length ? rpCard(k[0], 0, k[1], '', l) : ''; }).join('');
+    $('rpOther').innerHTML = other; $('rpOtherCard').hidden = !other;
+    $('rpThemeHead').textContent = x(R.theme); $('rpThemeVerse').textContent = x(R.themeVerse); $('rpThemeRef').textContent = x(R.themeRef);
+    $('rpPillars').innerHTML = R.pillars.map(function (p) { return '<div class="pillar"><b>' + xb(p.h) + '</b><p>' + xb(p.v) + '</p><cite>' + xb(p.r) + '</cite></div>'; }).join('');
+    $('rpChannel').href = 'https://www.youtube.com/@jbchlacentral/videos';
+  }
+  // 영상 공유 (카톡 등): 유튜브 주소를 공유
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-share]'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var url = 'https://youtu.be/' + b.getAttribute('data-share'), title = b.getAttribute('data-stitle') + ' · ' + x(R.title);
+    if (navigator.share) { navigator.share({ title: title, text: title, url: url }).catch(function () {}); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(title + '\n' + url) : Promise.reject()).then(function () { toast(t('copied')); }, function () { prompt('URL', url); });
+  }, true);
+
+  // 수련회가 끝났는지 (LA 날짜 기준, ?now= 로 미리 보기 가능)
+  var AFTER = false;
+  function setPhase() {
+    AFTER = nowLA().date > R.end;
+    VIEWS = AFTER ? VIEWS_AFTER : VIEWS_DURING;
+    document.documentElement.classList.toggle('after', AFTER);
+    if (AFTER && !state.modePicked) state.mode = 'table';   // 일정표는 한눈에 보는 표로
+  }
+  function render() { setPhase(); renderStatic(); renderReplay(); renderNotices(); renderSchedule(); renderWord(); renderInfo(); renderContact(); showView(false); syncUrl(); }
 
   /* ── 화면 전환 (#schedule #word #info #contact) ── */
   function viewFromHash() {
     var h = (location.hash || '').slice(1), v = h.split('-')[0];
-    return VIEWS.some(function (q) { return q[0] === v; }) ? { v: v, anchor: h.indexOf('-') !== -1 ? h : '' } : { v: 'schedule', anchor: '' };
+    return VIEWS.some(function (q) { return q[0] === v; }) ? { v: v, anchor: h.indexOf('-') !== -1 ? h : '' } : { v: VIEWS[0][0], anchor: '' };
   }
   var ANCHORS = { 'word-seminar': 'seminarList', 'info-cleanup': 'cleanupList' };
   function showView(scroll) {
@@ -592,7 +639,7 @@
     var el = $('viewSeg'); setTimeout(function () { el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 30);
   }
   ['sqList', 'tgrid'].forEach(function (id) { $(id).addEventListener('click', function (e) { var b = e.target.closest('[data-goday]'); if (b) goDay(Number(b.getAttribute('data-goday'))); }); });
-  $('viewSeg').addEventListener('click', function (e) { var b = e.target.closest('button[data-mode]'); if (b) { state.mode = b.getAttribute('data-mode'); renderSchedule(); } });
+  $('viewSeg').addEventListener('click', function (e) { var b = e.target.closest('button[data-mode]'); if (b) { state.mode = b.getAttribute('data-mode'); state.modePicked = true; renderSchedule(); } });
   $('dayTabs').addEventListener('click', function (e) { var b = e.target.closest('button[data-day]'); if (b) { state.day = Number(b.getAttribute('data-day')); state.dayPicked = true; renderSchedule(); } });
   $('supplyList').addEventListener('click', function (e) {
     var b = e.target.closest('button[data-sup]'); if (!b) return;

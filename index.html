@@ -61,6 +61,33 @@
   <main id="main" class="wrap">
     <div class="notices" id="notices" role="status" aria-live="polite"></div>
     <!-- ① 일정 -->
+    <!-- ⓪ 말씀 다시보기 (수련회가 끝난 뒤 첫 화면) -->
+    <section class="view" id="v-replay" data-view="replay" hidden>
+      <div class="rp-hero">
+        <img src="hero.jpg" alt="" width="900" height="833">
+        <div class="rp-hero-t">
+          <p class="rp-kicker" data-i18n="replayTitle"></p>
+          <h1 id="rpTitle"></h1>
+          <p class="rp-theme"><span class="script">Imitating Jesus Christ</span></p>
+          <p class="rp-sub" id="rpSub"></p>
+        </div>
+      </div>
+      <section class="card">
+        <h2 class="eyebrow"><span class="ico" data-ico="bible"></span><span data-i18n="rpSermons"></span></h2>
+        <div class="rp-list" id="rpSermons"></div>
+      </section>
+      <section class="card" id="rpOtherCard">
+        <h2 class="eyebrow"><span class="ico" data-ico="music"></span><span data-i18n="rpOther"></span></h2>
+        <div class="rp-list" id="rpOther"></div>
+      </section>
+      <section class="card pillars">
+        <h2 class="eyebrow"><span class="ico" data-ico="heart"></span><span id="rpThemeHead"></span></h2>
+        <blockquote class="theme-verse"><p id="rpThemeVerse"></p><cite id="rpThemeRef"></cite></blockquote>
+        <div class="pillar-grid" id="rpPillars"></div>
+      </section>
+      <a class="big-btn rp-channel" id="rpChannel" target="_blank" rel="noopener"><span class="ico" data-ico="play"></span><span data-i18n="rpChannel"></span></a>
+    </section>
+
     <section class="view" id="v-schedule" data-view="schedule">
       <div class="now card" id="nowCard" hidden></div>
 
